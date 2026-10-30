@@ -26,8 +26,8 @@ export default function PlayerProfileClient({
   const [direction, setDirection] =
     useState<'next' | 'previous'>('next');
 
-    const [isAnimating, setIsAnimating] =
-  useState(false);
+    const [isAnimating, setIsAnimating] = useState(false);
+  const isAnimatingRef = useRef(isAnimating);
 
   const [shouldAnimateRatings, setShouldAnimateRatings] =
   useState(false);
@@ -80,7 +80,7 @@ export default function PlayerProfileClient({
 
   useEffect(() => {
     const handler = async (event: Event) => {
-        if (isAnimating) {
+        if (isAnimatingRef.current) {
             return;
             }
       const customEvent = event as CustomEvent;
@@ -96,9 +96,13 @@ export default function PlayerProfileClient({
         return;
       }
 
+        isAnimatingRef.current = true;
         setIsAnimating(true);
 
-      let nextData = cacheRef.current.get(playerId);
+      let nextData: PlayerProfileData | undefined;
+
+      try {
+        nextData = cacheRef.current.get(playerId);
 
         if (!nextData) {
           const pendingPromise =
@@ -119,8 +123,15 @@ export default function PlayerProfileClient({
             cacheRef.current.set(playerId, nextData);
           }
         }
+      } catch (error) {
+        isAnimatingRef.current = false;
+        setIsAnimating(false);
+        throw error;
+      }
 
         if (!nextData) {
+          isAnimatingRef.current = false;
+          setIsAnimating(false);
           return;
         }
 
@@ -152,6 +163,7 @@ export default function PlayerProfileClient({
         setIncomingData(null);
 
         setTrackOffset(0);
+        isAnimatingRef.current = false;
         setIsAnimating(false);
       }, 700);
     };
@@ -257,19 +269,21 @@ export default function PlayerProfileClient({
             <>
               <div className={styles.carouselSlide}>
                 <PlayerProfileCard
+                key={incomingData.id}
                 data={incomingData}
                 shouldAnimateRatings={shouldAnimateRatings}
                 />
               </div>
 
               <div className={styles.carouselSlide}>
-                <PlayerProfileCard data={data} />
+                <PlayerProfileCard key={data.id} data={data} />
               </div>
             </>
           ) : (
             <>
               <div className={styles.carouselSlide}>
                 <PlayerProfileCard
+                    key={data.id}
                     data={data}
                     shouldAnimateRatings={shouldAnimateRatings}
                     />
@@ -277,7 +291,7 @@ export default function PlayerProfileClient({
 
               <div className={styles.carouselSlide}>
                 {incomingData ? (
-                  <PlayerProfileCard data={incomingData} />
+                  <PlayerProfileCard key={incomingData.id} data={incomingData} />
                 ) : null}
               </div>
             </>
