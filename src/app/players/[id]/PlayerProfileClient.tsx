@@ -26,8 +26,7 @@ export default function PlayerProfileClient({
   const [direction, setDirection] =
     useState<'next' | 'previous'>('next');
 
-    const [isAnimating, setIsAnimating] = useState(false);
-  const isAnimatingRef = useRef(isAnimating);
+  const isAnimatingRef = useRef(false);
 
   const [shouldAnimateRatings, setShouldAnimateRatings] =
   useState(false);
@@ -97,7 +96,6 @@ export default function PlayerProfileClient({
       }
 
         isAnimatingRef.current = true;
-        setIsAnimating(true);
 
       let nextData: PlayerProfileData | undefined;
 
@@ -125,13 +123,11 @@ export default function PlayerProfileClient({
         }
       } catch (error) {
         isAnimatingRef.current = false;
-        setIsAnimating(false);
         throw error;
       }
 
         if (!nextData) {
           isAnimatingRef.current = false;
-          setIsAnimating(false);
           return;
         }
 
@@ -164,7 +160,6 @@ export default function PlayerProfileClient({
 
         setTrackOffset(0);
         isAnimatingRef.current = false;
-        setIsAnimating(false);
       }, 700);
     };
 
