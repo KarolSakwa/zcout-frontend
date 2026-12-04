@@ -6,6 +6,7 @@ import AuthAwareScoutReportTrigger from "./AuthAwareScoutReportTrigger";
 import { formatOverall } from "@/lib/ratings";
 import { calcAge } from "@/lib/playerAge";
 import PlayerArchetype from "./PlayerArchetype";
+import RankBadge from "@/components/RankBadge";
 
 export type PlayerProfileAttribute = {
   id: number;
@@ -51,6 +52,7 @@ export type PlayerProfileData = {
   country: {
     name: string;
   } | null;
+  rank: number;
 };
 
 type AttributeSection = {
@@ -255,6 +257,7 @@ export default function PlayerProfileCard({
     <div className={styles.profileContent}>
       <section className={styles.topCard}>
         <div className={styles.topCardHeader}>
+          <RankBadge rank={data.rank} />
           <AuthAwareScoutReportTrigger
             playerId={data.id}
             playerName={data.name}

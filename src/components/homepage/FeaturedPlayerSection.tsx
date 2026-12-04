@@ -5,6 +5,7 @@ import FeaturedOverallBlock from "../FeaturedOverallBlock";
 import { calcAge } from "@/lib/playerAge";
 import PlayerArchetype from "@/app/players/[id]/PlayerArchetype";
 import WidgetPanel from "@/components/ui/WidgetPanel";
+import RankBadge from "../RankBadge";
 
 type RadarAxis = {
   key: string;
@@ -16,7 +17,7 @@ type FeaturedPlayer = {
   id?: number;
   player_id?: number;
   name: string;
-  rank: number | null;
+  rank: number;
   position: string | null;
   overall: number | null;
   overall_confidence: number;
@@ -99,8 +100,8 @@ export default function FeaturedPlayerSection({ player }: Props) {
             ) : null}
           </div>
 
-          <div className={styles.rankBadge} data-fp-rank>
-            Rank <span>#{player.rank}</span>
+          <div className={styles.rankBadgeWrapper}>
+            <RankBadge rank={player.rank} />
           </div>
 
           <div className={styles.overallBlock} data-fp-overall>

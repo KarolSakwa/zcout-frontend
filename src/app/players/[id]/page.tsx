@@ -1,9 +1,9 @@
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-import styles from './page.module.css';
-import { headers } from 'next/headers';
-import PlayerProfileTelemetry from './PlayerProfileTelemetry';
-import PlayerProfileClient from './PlayerProfileClient';
+import styles from "./page.module.css";
+import { headers } from "next/headers";
+import PlayerProfileTelemetry from "./PlayerProfileTelemetry";
+import PlayerProfileClient from "./PlayerProfileClient";
 
 export default async function PlayerPage({
   params,
@@ -14,37 +14,32 @@ export default async function PlayerPage({
     process.env.BACKEND_URL ||
     process.env.API_BASE ||
     process.env.NEXT_PUBLIC_API_BASE ||
-    'http://localhost:8080';
+    "http://localhost:8080";
 
   const { id } = await params;
 
   const incomingHeaders = await headers();
 
-  const cookie = incomingHeaders.get('cookie') ?? '';
+  const cookie = incomingHeaders.get("cookie") ?? "";
 
-  const origin = process.env.APP_ORIGIN || 'http://localhost:3000';
+  const origin = process.env.APP_ORIGIN || "http://localhost:3000";
 
-  const res = await fetch(
-    `${API_BASE}/api/players/${encodeURIComponent(id)}`,
-    {
-      cache: 'no-store',
-      headers: {
-        Accept: 'application/json',
-        ...(cookie ? { Cookie: cookie } : {}),
-        Origin: origin,
-        Referer: `${origin}/`,
-        'X-Requested-With': 'XMLHttpRequest',
-      },
-    }
-  );
+  const res = await fetch(`${API_BASE}/api/players/${encodeURIComponent(id)}`, {
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+      ...(cookie ? { Cookie: cookie } : {}),
+      Origin: origin,
+      Referer: `${origin}/`,
+      "X-Requested-With": "XMLHttpRequest",
+    },
+  });
 
   if (!res.ok) {
     return (
       <main className={styles.pageShell}>
         <div className={styles.pageInner}>
-          <div className={styles.errorText}>
-            Failed to load: {res.status}
-          </div>
+          <div className={styles.errorText}>Failed to load: {res.status}</div>
         </div>
       </main>
     );
