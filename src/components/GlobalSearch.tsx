@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import GlobalSearchDropdown from '@/components/search/GlobalSearchDropdown';
-import { useGlobalSearch } from '@/components/search/useGlobalSearch';
-import styles from './GlobalSearch.module.css';
+import { useEffect, useRef, useState } from "react";
+import GlobalSearchDropdown from "@/components/search/GlobalSearchDropdown";
+import { useGlobalSearch } from "@/components/search/useGlobalSearch";
+import styles from "./GlobalSearch.module.css";
 
 export default function GlobalSearch() {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -30,8 +30,8 @@ export default function GlobalSearch() {
       setFocused(false);
     }
 
-    document.addEventListener('mousedown', handlePointerDown);
-    return () => document.removeEventListener('mousedown', handlePointerDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
   }, []);
 
   return (
@@ -39,9 +39,9 @@ export default function GlobalSearch() {
       <div
         className={[
           styles.inputShell,
-          focused ? styles.inputShellFocused : '',
-          showDropdown ? styles.inputShellDropdownOpen : '',
-        ].join(' ')}
+          focused ? styles.inputShellFocused : "",
+          showDropdown ? styles.inputShellDropdownOpen : "",
+        ].join(" ")}
       >
         <div className={styles.inputRow}>
           <div aria-hidden className={styles.searchIcon}>
@@ -71,12 +71,21 @@ export default function GlobalSearch() {
 
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setFocused(true);
+            }}
             onFocus={() => setFocused(true)}
+            onClick={() => setFocused(true)}
             placeholder="Search players..."
             autoComplete="off"
             spellCheck={false}
             className={styles.input}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setFocused(false);
+              }
+            }}
           />
         </div>
       </div>
